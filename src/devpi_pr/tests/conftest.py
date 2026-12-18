@@ -64,6 +64,10 @@ def _liveserver(serverdir):
             getattr(e, 'output', "Can't get process output on Windows"),
             file=sys.stderr)
         raise
+    out = subprocess.check_output([path, "-h"])
+    if b"--acl-user-create" in out:
+        # set user create permission for test backward compatibility
+        args.extend(["--acl-user-create", ":ANONYMOUS:"])
     p = subprocess.Popen(
         [str(path), *args, "--debug", "--host", host, "--port", str(port)]
     )
