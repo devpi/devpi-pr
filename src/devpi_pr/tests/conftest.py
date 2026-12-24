@@ -65,6 +65,9 @@ def _liveserver(serverdir):
             file=sys.stderr)
         raise
     out = subprocess.check_output([path, "-h"])
+    if b"--acl-index-create-remote" in out:
+        # set index create remote permission for test backward compatibility
+        args.extend(["--acl-index-create-remote", ":USER:"])
     if b"--acl-user-create" in out:
         # set user create permission for test backward compatibility
         args.extend(["--acl-user-create", ":ANONYMOUS:"])
